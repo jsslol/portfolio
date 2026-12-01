@@ -81,8 +81,7 @@
         </article>
 
         <!-- CARD: Cartfishing -->
-        <!-- TODO: confirm tech stack badges (only Next.js is confirmed) -->
-        <article class="card" data-skills="nextjs web gameplay ui" id="p-cartfishing">
+        <article class="card" data-skills="nextjs typescript python postgres web gameplay ui data-driven git" id="p-cartfishing">
           <div class="card__media">
             <video muted loop playsinline preload="none" poster="assets/posters/cartfishing.jpg" src="assets/video/loops/cartfishing.mp4"></video>
             <span class="engine engine--web">Web</span>
@@ -91,9 +90,10 @@
             <h3>Cartfishing</h3>
             <p class="card__meta">Daily video game guessing game · Web · Solo</p>
             <p class="card__hook">Name the video game Wikipedia article from its categories alone. Seven new cards every day, one guess each, a hint when you're stuck and an archive of every past puzzle.</p>
-            <ul class="tags" aria-label="Tech stack"><li>Next.js</li><li>Web</li></ul>
+            <ul class="tags" aria-label="Tech stack"><li>Next.js</li><li>TypeScript</li><li>React</li><li>Python</li><li>Postgres</li></ul>
             <div class="card__links">
-              <a class="btn btn--solid" href="https://cartfishing.net" target="_blank" rel="noopener">Play at cartfishing.net</a>
+              <button class="btn btn--solid" type="button" data-case="cartfishing">Read the case study</button>
+              <a class="btn" href="https://cartfishing.net" target="_blank" rel="noopener">Play at cartfishing.net</a>
             </div>
           </div>
         </article>
@@ -182,6 +182,7 @@
           <h3>Languages</h3>
           <button class="chip" data-skill="cpp" aria-pressed="false">C++</button>
           <button class="chip" data-skill="csharp" aria-pressed="false">C#</button>
+          <button class="chip" data-skill="typescript" aria-pressed="false">TypeScript</button>
           <button class="chip" data-skill="blueprint" aria-pressed="false">Blueprint</button>
           <button class="chip" data-skill="python" aria-pressed="false">Python</button>
           <button class="chip" data-skill="c" aria-pressed="false">C</button>
@@ -203,6 +204,7 @@
           <button class="chip" data-skill="gcp" aria-pressed="false">Google Cloud</button>
           <button class="chip" data-skill="opencv" aria-pressed="false">OpenCV</button>
           <button class="chip" data-skill="mongodb" aria-pressed="false">MongoDB</button>
+          <button class="chip" data-skill="postgres" aria-pressed="false">PostgreSQL</button>
         </div>
       </div>
 
@@ -240,7 +242,7 @@
             <time>2026</time>
             <div>
               <h4>Launched Cartfishing</h4>
-              <p>A daily video game guessing game, live on the web. <a href="https://cartfishing.net" target="_blank" rel="noopener">Play it at cartfishing.net</a></p>
+              <p>Solo-built a daily video game guessing game in five weeks with Next.js and Python. 2,154 reviewed puzzle cards and 1,030 plays in its first month. <a href="https://cartfishing.net" target="_blank" rel="noopener">Play it at cartfishing.net</a></p>
             </div>
           </li>
           <li class="match">
@@ -326,6 +328,67 @@
     <button class="modal__close" type="button" data-close>Close</button>
   </div>
   <video controls playsinline preload="none"></video>
+</dialog>
+
+<!-- ===================== CASE STUDY: CARTFISHING ===================== -->
+<dialog class="modal modal--case" id="case-cartfishing" aria-labelledby="case-cf-title">
+  <div class="modal__bar">
+    <strong>Case study</strong>
+    <button class="modal__close" type="button" data-close>Close</button>
+  </div>
+  <article class="case">
+    <header class="case__head">
+      <h2 id="case-cf-title">Cartfishing</h2>
+      <p>Solo developer · Next.js, TypeScript, Python, Postgres · Built in five weeks, live at cartfishing.net</p>
+    </header>
+
+    <video class="case__video" muted loop playsinline poster="assets/posters/cartfishing.jpg" data-src="assets/video/loops/cartfishing.mp4"></video>
+
+    <dl class="case__stats">
+      <div><dt>Wikipedia articles crawled</dt><dd>42,193</dd></div>
+      <div><dt>Fair, playable cards</dt><dd>2,154</dd></div>
+      <div><dt>Plays in the first month</dt><dd>1,030</dd></div>
+    </dl>
+
+    <section>
+      <h3>The problem</h3>
+      <p>Players see only the Wikipedia categories of seven video game articles and get one guess at each. A fair card has to be answerable from its categories alone, without any category giving the answer away, and no other page can share every category it shows. Wikipedia guarantees none of that, so most of the work is making every card fair, secret and the same for everyone.</p>
+    </section>
+
+    <section>
+      <h3>What I built</h3>
+      <ul>
+        <li>A Python content pipeline that crawls Wikipedia's video game category tree, snapshots each article, proves its answer is unique, scores its difficulty and sends it to review before it can ever be played.</li>
+        <li>A Next.js 16 app on Vercel that serves one seven-card puzzle a day, checks every guess on the server and shows per-card solve rates and a score histogram once you finish.</li>
+        <li>A private admin area for accepting articles, hiding giveaway categories behind a live uniqueness check, and scheduling themed days.</li>
+        <li>The whole look: an 8-bit underwater world with generated pixel sprites, light rays and lake weeds, and a wordmark laid out from the font's own pixel metrics.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Challenges solved</h3>
+      <ul>
+        <li><b>Proving every answer is unique.</b> Checking that no other page shares all of a card's categories means knowing every member of every category on Wikipedia. The pipeline streams about 4 GB of SQL dumps once and only asks the API about close calls. 953 ambiguous articles were kept out of play.</li>
+        <li><b>Sequels and numerals.</b> Guesses fold accents and Roman numerals, so Final Fantasy VII equals Final Fantasy 7, and near-misses get a "Did you mean?" prompt. That prompt only fires when the numbers match in order, so Fallout 4 never prompts for Fallout 3. The whole game needs just 2 manual vetoes.</li>
+        <li><b>Answers that never reach the browser.</b> The client only ever receives categories. Guesses, hints and reveals go through server routes, hints arrive pre-redacted, and every module that reads answers imports <code>server-only</code>, so a leak fails the build.</li>
+        <li><b>Everyone's own midnight.</b> Each date is live somewhere for 50 hours. The server picks each player's day from their time zone, and a day is frozen once it has started anywhere, so no one sees a puzzle change under them.</li>
+        <li><b>One set of rules in two languages.</b> The game rules are pure TypeScript functions with Python twins, and both test suites read the same JSON fixtures, so the pipeline and the live game can't disagree.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Quality and operations</h3>
+      <ul>
+        <li>282 tests (123 Vitest, 159 pytest), with lint, typecheck, migration checks and a production build running in GitHub Actions on every push.</li>
+        <li>Daily selection is a seeded pure function: 2 easy, 3 medium and 2 hard cards, at most one per franchise, with cooldowns of 165 to 440 days. Rule changes, like moving from 10 cards a day to 7, were settled by simulating the pool first.</li>
+        <li>Postgres on Neon with Drizzle migrations, Vercel Cron keeping 14 days of puzzles queued, and anonymous rate limiting with no player accounts.</li>
+      </ul>
+    </section>
+
+    <div class="case__links">
+      <a class="btn btn--solid" href="https://cartfishing.net" target="_blank" rel="noopener">Play at cartfishing.net</a>
+    </div>
+  </article>
 </dialog>
 
 <!-- ===================== CASE STUDY MODAL ===================== -->

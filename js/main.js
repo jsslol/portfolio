@@ -182,7 +182,6 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
     opencv: "Player-position heatmaps from 1,000+ League of Legends games.",
     mongodb: "Match data store behind live tournament broadcasts.",
     multiplayer: "Reusable Unreal plugin for sessions and matchmaking, plus client-side prediction with server-side rewind.",
-    nextjs: "Cartfishing is built with Next.js.",
     ui: "Redesigned the client-facing UI for Macrohard's broadcast tools.",
   };
   const name = el => el.querySelector("h3, strong").textContent.trim();
