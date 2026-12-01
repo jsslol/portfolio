@@ -345,3 +345,6 @@ p { margin: 0; }
 .match a { color: var(--amber); }
 
 .case code { font-size: .9em; padding: 1px 5px; border-radius: 3px; background: var(--ground); border: 1px solid var(--line); }
+
+/* premier card: badge sits bottom-left so it clears the game logo in the clip */
+.card--wide .engine { top: auto; bottom: 12px; }

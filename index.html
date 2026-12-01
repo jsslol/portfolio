@@ -8,7 +8,7 @@
 <meta name="description" content="Jared Schneider — gameplay programmer working in Unreal Engine (C++ / Blueprint) and Unity (C#).">
 <meta property="og:title" content="Jared Schneider — Gameplay Programmer">
 <meta property="og:description" content="Unreal C++ / Blueprint and Unity C#. Gameplay systems, enemy AI, multiplayer.">
-<meta property="og:image" content="assets/posters/fruitricide.jpg">
+<meta property="og:image" content="assets/posters/cartfishing.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -62,26 +62,8 @@
 
       <div class="grid">
 
-        <!-- CARD: Fruitricide (case study) -->
-        <article class="card card--wide" data-skills="unity csharp gameplay data-driven ui" id="p-fruitricide">
-          <div class="card__media">
-            <video muted loop playsinline preload="none" poster="assets/posters/fruitricide.jpg" src="assets/video/loops/fruitricide.mp4"></video>
-            <span class="engine engine--unity">Unity</span>
-          </div>
-          <div class="card__body">
-            <h3>Fruitricide</h3>
-            <p class="card__meta">Top-down arena shooter roguelike for Brackeys Game Jam 2024.2</p>
-            <p class="card__hook">Survive ten waves of enemies that grow faster and more numerous each round. Pick up new weapons, level up between fights and hold the arena until the last wave falls.</p>
-            <ul class="tags" aria-label="Tech stack"><li>Unity</li><li>C#</li><li>ScriptableObjects</li></ul>
-            <div class="card__links">
-              <button class="btn btn--solid" type="button" data-case="fruitricide">Read the case study</button>
-              <a class="btn" href="https://itch.io/jam/brackeys-12/rate/2973302" target="_blank" rel="noopener">Play on itch.io</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- CARD: Cartfishing -->
-        <article class="card" data-skills="nextjs typescript python postgres web gameplay ui data-driven git" id="p-cartfishing">
+        <!-- CARD: Cartfishing (premier card, case study) -->
+        <article class="card card--wide" data-skills="nextjs typescript python postgres web gameplay ui data-driven git" id="p-cartfishing">
           <div class="card__media">
             <video muted loop playsinline preload="none" poster="assets/posters/cartfishing.jpg" src="assets/video/loops/cartfishing.mp4"></video>
             <span class="engine engine--web">Web</span>
@@ -94,6 +76,23 @@
             <div class="card__links">
               <button class="btn btn--solid" type="button" data-case="cartfishing">Read the case study</button>
               <a class="btn" href="https://cartfishing.net" target="_blank" rel="noopener">Play at cartfishing.net</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD: Fruitricide -->
+        <article class="card" data-skills="unity csharp gameplay data-driven ui" id="p-fruitricide">
+          <div class="card__media">
+            <video muted loop playsinline preload="none" poster="assets/posters/fruitricide.jpg" src="assets/video/loops/fruitricide.mp4"></video>
+            <span class="engine engine--unity">Unity</span>
+          </div>
+          <div class="card__body">
+            <h3>Fruitricide</h3>
+            <p class="card__meta">Top-down arena shooter roguelike for Brackeys Game Jam 2024.2</p>
+            <p class="card__hook">Survive ten waves of enemies that grow faster and more numerous each round. Pick up new weapons, level up between fights and hold the arena until the last wave falls.</p>
+            <ul class="tags" aria-label="Tech stack"><li>Unity</li><li>C#</li><li>ScriptableObjects</li></ul>
+            <div class="card__links">
+              <a class="btn btn--solid" href="https://itch.io/jam/brackeys-12/rate/2973302" target="_blank" rel="noopener">Play on itch.io</a>
             </div>
           </div>
         </article>
@@ -330,7 +329,7 @@
   <video controls playsinline preload="none"></video>
 </dialog>
 
-<!-- ===================== CASE STUDY: CARTFISHING ===================== -->
+<!-- ===================== CASE STUDY MODAL: CARTFISHING ===================== -->
 <dialog class="modal modal--case" id="case-cartfishing" aria-labelledby="case-cf-title">
   <div class="modal__bar">
     <strong>Case study</strong>
@@ -391,60 +390,6 @@
   </article>
 </dialog>
 
-<!-- ===================== CASE STUDY MODAL ===================== -->
-<dialog class="modal modal--case" id="case-fruitricide" aria-labelledby="case-title">
-  <div class="modal__bar">
-    <strong>Case study</strong>
-    <button class="modal__close" type="button" data-close>Close</button>
-  </div>
-  <article class="case">
-    <header class="case__head">
-      <h2 id="case-title">Fruitricide</h2>
-      <p>Solo developer · Unity / C# · Built in one week for Brackeys Game Jam 2024.2</p>
-    </header>
-
-    <video class="case__video" muted loop playsinline autoplay poster="assets/posters/fruitricide.jpg" data-src="assets/video/loops/fruitricide.mp4"></video>
-
-    <dl class="case__stats">
-      <div><dt>Submissions</dt><dd>1,501</dd></div>
-      <div><dt>Fun rating</dt><dd>3.2 / 5</dd></div>
-      <div><dt>Fun placement</dt><dd>Top 27%</dd></div>
-    </dl>
-
-    <section>
-      <h3>What I built</h3>
-      <p>Everything in the build is mine: design, code and tuning. The parts I'd point a lead programmer at:</p>
-      <ul>
-        <li>A ScriptableObject content pipeline. Weapons, items and enemies are data assets, so adding a new weapon is a new asset, not new code.</li>
-        <li>Orbiting melee weapons that stack. Each knife, fork or spoon picked up joins the ring around the player and deals damage on contact.</li>
-        <li>A ten-wave director with a countdown timer, telegraphed spawn rings and scaling enemy mixes.</li>
-        <li>Progression: XP orbs, level-ups, currency and health, all surfaced in a minimal HUD.</li>
-      </ul>
-    </section>
-
-    <!-- DRAFT: the challenges and optimizations below are written from what the footage shows.
-         Replace them with what you actually did and measured. -->
-    <section>
-      <h3>Challenges solved</h3>
-      <ul>
-        <li><b>Content at jam speed.</b> With seven days, I couldn't hand-wire every weapon. Defining stats and behaviour in ScriptableObjects let me tune and add content from the Inspector in minutes.</li>
-        <li><b>Readable chaos.</b> Late waves put dozens of enemies, projectiles and damage numbers on screen. Spawn telegraphs and color-coded pickups keep the player able to read the fight.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h3>Performance</h3>
-      <ul>
-        <li>Object pooling for enemies, projectiles, XP orbs and damage numbers, so late waves don't stall on instantiation and garbage collection.</li>
-        <li>Simple distance checks instead of physics queries for orbiting-weapon hits.</li>
-      </ul>
-    </section>
-
-    <div class="case__links">
-      <a class="btn btn--solid" href="https://itch.io/jam/brackeys-12/rate/2973302" target="_blank" rel="noopener">Play on itch.io</a>
-    </div>
-  </article>
-</dialog>
 
 <script src="js/main.js" defer></script>
 </body>
