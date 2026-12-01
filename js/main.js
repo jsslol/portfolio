@@ -4,6 +4,7 @@
 
 const REEL = [
   { id: "fruitricide", title: "Fruitricide", engine: "unity",  target: "#p-fruitricide" },
+  { id: "cartfishing", title: "Cartfishing", engine: "web",    target: "#p-cartfishing" },
   { id: "cabin",       title: "Something Is In The Woods", engine: "unreal", target: "#p-cabin" },
   { id: "tanks",       title: "Tank Arena",  engine: "unreal", target: "#p-tanks" },
   { id: "jumping",     title: "Prop Hop",    engine: "unreal", target: "#p-jumping" },
@@ -11,7 +12,7 @@ const REEL = [
   { id: "galaga",      title: "Galaga remake", engine: "unity" },
 ];
 
-const ENGINE_LABEL = { unreal: "Unreal Engine 5", unity: "Unity", other: "Other" };
+const ENGINE_LABEL = { unreal: "Unreal Engine 5", unity: "Unity", web: "Web", other: "Other" };
 const loopSrc = id => `assets/video/loops/${id}.mp4`;
 const fullSrc = id => `assets/video/full/${id}.mp4`;
 const posterSrc = id => `assets/posters/${id}.jpg`;
@@ -181,6 +182,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
     opencv: "Player-position heatmaps from 1,000+ League of Legends games.",
     mongodb: "Match data store behind live tournament broadcasts.",
     multiplayer: "Reusable Unreal plugin for sessions and matchmaking, plus client-side prediction with server-side rewind.",
+    nextjs: "Cartfishing is built with Next.js.",
     ui: "Redesigned the client-facing UI for Macrohard's broadcast tools.",
   };
   const name = el => el.querySelector("h3, strong").textContent.trim();
