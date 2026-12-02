@@ -174,15 +174,15 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
   // Where a skill shows up outside the game projects
   const NOTES = {
-    python: "Broadcast data tooling at Macrohard: Riot API ingestion and live OBS graphics.",
-    c: "Systems coursework for my B.S. in Computer Science at SIUE.",
-    git: "Version control on every project here.",
-    linux: "Daily development environment.",
-    gcp: "Cloud hosting for tournament data services.",
-    opencv: "Player-position heatmaps from 1,000+ League of Legends games.",
-    mongodb: "Match data store behind live tournament broadcasts.",
-    multiplayer: "Reusable Unreal plugin for sessions and matchmaking, plus client-side prediction with server-side rewind.",
-    ui: "Redesigned the client-facing UI for Macrohard's broadcast tools.",
+    python: "I also used it at Macrohard to pull Riot API data into live OBS broadcast graphics.",
+    c: "I used it in systems coursework for my CS degree at SIUE.",
+    git: "I use it on every project here.",
+    linux: "It's my everyday development setup.",
+    gcp: "I used it to host tournament data services.",
+    opencv: "I used it to build player-position heatmaps from 1,000+ League of Legends games.",
+    mongodb: "It stored the match data behind live tournament broadcasts.",
+    multiplayer: "I built a reusable Unreal plugin for sessions and matchmaking, plus client-side prediction with server-side rewind.",
+    ui: "I also redesigned the client-facing UI for Macrohard's broadcast tools.",
   };
   const name = el => el.querySelector("h3, strong").textContent.trim();
 
@@ -193,7 +193,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
     if (!on) {
       grid.classList.remove("is-filtering");
-      out.innerHTML = `<p class="matrix__hint">Nothing selected. Every project is shown.</p>`;
+      out.innerHTML = `<p class="matrix__hint">Nothing picked yet, so you're seeing everything.</p>`;
       return;
     }
     chip.setAttribute("aria-pressed", "true");
@@ -204,8 +204,8 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
     const label = chip.textContent.trim();
     const parts = [];
-    if (hits.length) parts.push(`<p><b>${label}</b> is used in ${hits.map(name).join(", ")}. <a href="#work">Jump to the games</a></p>`);
-    if (NOTES[key]) parts.push(`<p>${hits.length ? "Also: " : `<b>${label}</b>: `}${NOTES[key]}</p>`);
+    if (hits.length) parts.push(`<p><b>${label}</b> shows up in ${hits.map(name).join(", ")}. <a href="#work">See the games</a></p>`);
+    if (NOTES[key]) parts.push(`<p>${hits.length ? "" : `<b>${label}</b>: `}${NOTES[key]}</p>`);
     if (!parts.length) parts.push(`<p><b>${label}</b></p>`);
     out.innerHTML = parts.join("");
   }
